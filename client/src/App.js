@@ -12,6 +12,13 @@ import BookingForm from './pages/BookingForm';
 import GuestDetail from './pages/GuestDetail';
 import RoomDetail from './pages/RoomDetail';
 import BookingDetail from './pages/BookingDetail';
+import Staffs from './pages/Staffs';
+import Housekeeping from './pages/Housekeeping';
+import Maintenance from './pages/Maintenance';
+import Payments from './pages/Payments';
+import Feedbacks from './pages/Feedbacks';
+import Menu from './pages/Menu';
+import FoodOrders from './pages/FoodOrders';
 
 function App() {
   return (
@@ -31,6 +38,13 @@ function App() {
           <Route path="bookings/new" element={<BookingForm />} />
           <Route path="bookings/:id" element={<BookingDetail />} />
           <Route path="checkins" element={<CheckIns />} />
+          <Route path="staffs" element={<Staffs />} />
+          <Route path="housekeeping" element={<Housekeeping />} />
+          <Route path="maintenance" element={<Maintenance />} />
+          <Route path="payments" element={<Payments />} />
+          <Route path="feedbacks" element={<Feedbacks />} />
+          <Route path="menu" element={<Menu />} />
+          <Route path="food-orders" element={<FoodOrders />} />
         </Route>
       </Routes>
     </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { FiSave, FiArrowLeft } from 'react-icons/fi';
@@ -19,19 +19,11 @@ const RoomForm = () => {
     setValue
   } = useForm();
 
-  useEffect(() => {
-    if (isEditing) {
-      fetchRoom();
-    }
-  }, [id]);
-
-  const fetchRoom = async () => {
+  const fetchRoom = useCallback(async () => {
     try {
       setLoading(true);
       const response = await roomAPI.getById(id);
       setRoom(response.data);
-      
-      // Pre-fill form with existing data
       const roomData = response.data;
       setValue('roomNumber', roomData.roomNumber);
       setValue('type', roomData.type);
@@ -51,7 +43,14 @@ const RoomForm = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id, navigate, setValue]);
+
+  useEffect(() => {
+    if (isEditing) {
+      fetchRoom();
+    }
+  }, [isEditing, fetchRoom]);
+
 
   const onSubmit = async (data) => {
     try {

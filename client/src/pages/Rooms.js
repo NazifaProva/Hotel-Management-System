@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { FiPlus, FiSearch, FiEdit, FiTrash2, FiEye, FiFilter, FiCheckCircle, FiXCircle } from 'react-icons/fi';
+import { FiPlus, FiSearch, FiEdit, FiTrash2, FiEye, FiCheckCircle, FiXCircle } from 'react-icons/fi';
 import { roomAPI } from '../services/api';
 import toast from 'react-hot-toast';
 
@@ -17,11 +17,7 @@ const Rooms = () => {
     floor: ''
   });
 
-  useEffect(() => {
-    fetchRooms();
-  }, [currentPage, searchTerm, filters]);
-
-  const fetchRooms = async () => {
+  const fetchRooms = useCallback(async () => {
     try {
       setLoading(true);
       const params = {
@@ -41,7 +37,11 @@ const Rooms = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage, searchTerm, filters]);
+
+  useEffect(() => {
+    fetchRooms();
+  }, [fetchRooms]);
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this room?')) {

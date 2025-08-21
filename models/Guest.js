@@ -28,7 +28,7 @@ const guestSchema = new mongoose.Schema({
   idProof: {
     type: {
       type: String,
-      enum: ['passport', 'driving_license', 'national_id', 'aadhar'],
+      enum: ['passport', 'driving_license', 'national_id'],
       required: true
     },
     number: {

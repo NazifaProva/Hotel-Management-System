@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { FiPlus, FiSearch, FiEdit, FiTrash2, FiEye, FiFilter, FiCheckCircle, FiXCircle, FiClock } from 'react-icons/fi';
+import { FiPlus, FiSearch, FiEdit, FiTrash2, FiEye, FiCheckCircle, FiXCircle, FiClock } from 'react-icons/fi';
 import { bookingAPI } from '../services/api';
 import toast from 'react-hot-toast';
 
@@ -15,11 +15,7 @@ const Bookings = () => {
     status: ''
   });
 
-  useEffect(() => {
-    fetchBookings();
-  }, [currentPage, searchTerm, filters]);
-
-  const fetchBookings = async () => {
+  const fetchBookings = useCallback(async () => {
     try {
       setLoading(true);
       const params = {
@@ -39,7 +35,11 @@ const Bookings = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage, searchTerm, filters]);
+
+  useEffect(() => {
+    fetchBookings();
+  }, [fetchBookings]);
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this booking?')) {

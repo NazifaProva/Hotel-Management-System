@@ -8,7 +8,12 @@ import {
   FiLogIn,
   FiMenu,
   FiX,
-  FiTrendingUp
+  FiUser,
+  FiClipboard,
+  FiTool,
+  FiCreditCard,
+  FiMessageCircle,
+  FiShoppingBag
 } from 'react-icons/fi';
 
 const Layout = () => {
@@ -21,6 +26,13 @@ const Layout = () => {
     { name: 'Rooms', href: '/rooms', icon: FiGrid },
     { name: 'Bookings', href: '/bookings', icon: FiCalendar },
     { name: 'Check-ins', href: '/checkins', icon: FiLogIn },
+    { name: 'Staff', href: '/staffs', icon: FiUser },
+    { name: 'Housekeeping', href: '/housekeeping', icon: FiClipboard },
+    { name: 'Maintenance', href: '/maintenance', icon: FiTool },
+    { name: 'Payments', href: '/payments', icon: FiCreditCard },
+    { name: 'Feedback', href: '/feedbacks', icon: FiMessageCircle },
+    { name: 'Menu', href: '/menu', icon: FiShoppingBag },
+    { name: 'Food Orders', href: '/food-orders', icon: FiShoppingBag },
   ];
 
   const isActive = (href) => {

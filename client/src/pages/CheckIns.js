@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { FiLogIn, FiLogOut, FiUsers, FiGrid, FiTrendingUp, FiClock, FiCheckCircle } from 'react-icons/fi';
+import { FiLogIn, FiLogOut, FiUsers, FiTrendingUp } from 'react-icons/fi';
 import { checkInAPI } from '../services/api';
 import toast from 'react-hot-toast';
 
 const CheckIns = () => {
   const [todayData, setTodayData] = useState({});
   const [occupancyData, setOccupancyData] = useState({});
-  const [stats, setStats] = useState({});
+  const [stats, setStats] = useState(null);
   const [pendingCheckIns, setPendingCheckIns] = useState([]);
   const [pendingCheckOuts, setPendingCheckOuts] = useState([]);
   const [loading, setLoading] = useState(true);

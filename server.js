@@ -27,6 +27,13 @@ app.use('/api/guests', require('./routes/guests'));
 app.use('/api/rooms', require('./routes/rooms'));
 app.use('/api/bookings', require('./routes/bookings'));
 app.use('/api/checkins', require('./routes/checkins'));
+app.use('/api/staffs', require('./routes/staffs'));
+app.use('/api/housekeeping', require('./routes/housekeeping'));
+app.use('/api/maintenance', require('./routes/maintenance'));
+app.use('/api/payments', require('./routes/payments'));
+app.use('/api/feedbacks', require('./routes/feedbacks'));
+app.use('/api/menu', require('./routes/menu'));
+app.use('/api/food-orders', require('./routes/foodOrders'));
 
 // Serve static assets if in production
 if (process.env.NODE_ENV === 'production') {

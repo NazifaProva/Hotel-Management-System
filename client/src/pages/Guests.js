@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { FiPlus, FiSearch, FiEdit, FiTrash2, FiEye, FiFilter } from 'react-icons/fi';
+import { FiPlus, FiSearch, FiEdit, FiTrash2, FiEye } from 'react-icons/fi';
 import { guestAPI } from '../services/api';
 import toast from 'react-hot-toast';
 
@@ -14,11 +14,7 @@ const Guests = () => {
   const [sortBy, setSortBy] = useState('createdAt');
   const [sortOrder, setSortOrder] = useState('desc');
 
-  useEffect(() => {
-    fetchGuests();
-  }, [currentPage, searchTerm, sortBy, sortOrder]);
-
-  const fetchGuests = async () => {
+  const fetchGuests = useCallback(async () => {
     try {
       setLoading(true);
       const params = {
@@ -39,7 +35,11 @@ const Guests = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage, searchTerm, sortBy, sortOrder]);
+
+  useEffect(() => {
+    fetchGuests();
+  }, [fetchGuests]);
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this guest?')) {

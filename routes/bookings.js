@@ -112,6 +112,11 @@ router.post('/', [
       return res.status(400).json({ message: 'Room is not available for the selected dates' });
     }
 
+    // Auto-generate booking number if not provided
+    if (!req.body.bookingNumber) {
+      req.body.bookingNumber = `BK${Date.now()}`;
+    }
+
     const booking = new Booking(req.body);
     const savedBooking = await booking.save();
 

@@ -78,4 +78,63 @@ export const checkInAPI = {
   quickCheckOut: (data) => api.post('/checkins/quick-checkout', data),
 };
 
+// Staff API
+export const staffAPI = {
+  getAll: (params) => api.get('/staffs', { params }),
+  getById: (id) => api.get(`/staffs/${id}`),
+  create: (data) => api.post('/staffs', data),
+  update: (id, data) => api.put(`/staffs/${id}`, data),
+  updateShift: (id, data) => api.patch(`/staffs/${id}/shift`, data),
+  delete: (id) => api.delete(`/staffs/${id}`),
+};
+
+// Housekeeping API
+export const housekeepingAPI = {
+  getAll: (params) => api.get('/housekeeping', { params }),
+  create: (data) => api.post('/housekeeping', data),
+  updateStatus: (id, data) => api.patch(`/housekeeping/${id}/status`, data),
+  delete: (id) => api.delete(`/housekeeping/${id}`),
+};
+
+// Maintenance API
+export const maintenanceAPI = {
+  getAll: (params) => api.get('/maintenance', { params }),
+  create: (data) => api.post('/maintenance', data),
+  update: (id, data) => api.put(`/maintenance/${id}`, data),
+  updateStatus: (id, data) => api.patch(`/maintenance/${id}/status`, data),
+  delete: (id) => api.delete(`/maintenance/${id}`),
+};
+
+// Payments API
+export const paymentAPI = {
+  getAll: (params) => api.get('/payments', { params }),
+  create: (data) => api.post('/payments', data),
+  refund: (id) => api.patch(`/payments/${id}/refund`),
+  delete: (id) => api.delete(`/payments/${id}`),
+};
+
+// Feedback API
+export const feedbackAPI = {
+  getAll: (params) => api.get('/feedbacks', { params }),
+  create: (data) => api.post('/feedbacks', data),
+  delete: (id) => api.delete(`/feedbacks/${id}`),
+};
+
+// Menu API
+export const menuAPI = {
+  getAll: (params) => api.get('/menu', { params }),
+  getById: (id) => api.get(`/menu/${id}`),
+  create: (data) => api.post('/menu', data),
+  update: (id, data) => api.put(`/menu/${id}`, data),
+  delete: (id) => api.delete(`/menu/${id}`),
+};
+
+// Food Orders API
+export const foodOrderAPI = {
+  getAll: (params) => api.get('/food-orders', { params }),
+  create: (data) => api.post('/food-orders', data),
+  updateStatus: (id, data) => api.patch(`/food-orders/${id}/status`, data),
+  delete: (id) => api.delete(`/food-orders/${id}`),
+};
+
 export default api; 

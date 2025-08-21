@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { FiSave, FiArrowLeft } from 'react-icons/fi';
@@ -16,23 +16,14 @@ const GuestForm = () => {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
     setValue
   } = useForm();
 
-  useEffect(() => {
-    if (isEditing) {
-      fetchGuest();
-    }
-  }, [id]);
-
-  const fetchGuest = async () => {
+  const fetchGuest = useCallback(async () => {
     try {
       setLoading(true);
       const response = await guestAPI.getById(id);
       setGuest(response.data);
-      
-      // Pre-fill form with existing data
       const guestData = response.data;
       setValue('name', guestData.name);
       setValue('email', guestData.email);
@@ -57,7 +48,13 @@ const GuestForm = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id, navigate, setValue]);
+
+  useEffect(() => {
+    if (isEditing) {
+      fetchGuest();
+    }
+  }, [isEditing, fetchGuest]);
 
   const onSubmit = async (data) => {
     try {
