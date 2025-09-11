@@ -19,13 +19,15 @@ import Payments from './pages/Payments';
 import Feedbacks from './pages/Feedbacks';
 import Menu from './pages/Menu';
 import FoodOrders from './pages/FoodOrders';
+import Landing from './pages/Landing';
 
 function App() {
   return (
     <div className="App">
       <Routes>
+        <Route index element={<Landing />} />
         <Route path="/" element={<Layout />}>
-          <Route index element={<Dashboard />} />
+          <Route path="dashboard" element={<Dashboard />} />
           <Route path="guests" element={<Guests />} />
           <Route path="guests/new" element={<GuestForm />} />
           <Route path="guests/:id" element={<GuestDetail />} />
@@ -42,7 +44,7 @@ function App() {
           <Route path="housekeeping" element={<Housekeeping />} />
           <Route path="maintenance" element={<Maintenance />} />
           <Route path="payments" element={<Payments />} />
-          <Route path="feedbacks" element={<Feedbacks />} />
+          {/* <Route path="feedbacks" element={<Feedbacks />} /> */}
           <Route path="menu" element={<Menu />} />
           <Route path="food-orders" element={<FoodOrders />} />
         </Route>

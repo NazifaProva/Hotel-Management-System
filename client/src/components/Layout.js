@@ -12,7 +12,6 @@ import {
   FiClipboard,
   FiTool,
   FiCreditCard,
-  FiMessageCircle,
   FiShoppingBag
 } from 'react-icons/fi';
 
@@ -21,7 +20,7 @@ const Layout = () => {
   const location = useLocation();
 
   const navigation = [
-    { name: 'Dashboard', href: '/', icon: FiHome },
+    { name: 'Dashboard', href: '/dashboard', icon: FiHome },
     { name: 'Guests', href: '/guests', icon: FiUsers },
     { name: 'Rooms', href: '/rooms', icon: FiGrid },
     { name: 'Bookings', href: '/bookings', icon: FiCalendar },
@@ -30,16 +29,12 @@ const Layout = () => {
     { name: 'Housekeeping', href: '/housekeeping', icon: FiClipboard },
     { name: 'Maintenance', href: '/maintenance', icon: FiTool },
     { name: 'Payments', href: '/payments', icon: FiCreditCard },
-    { name: 'Feedback', href: '/feedbacks', icon: FiMessageCircle },
     { name: 'Menu', href: '/menu', icon: FiShoppingBag },
     { name: 'Food Orders', href: '/food-orders', icon: FiShoppingBag },
   ];
 
   const isActive = (href) => {
-    if (href === '/') {
-      return location.pathname === '/';
-    }
-    return location.pathname.startsWith(href);
+    return location.pathname === href || location.pathname.startsWith(href + '/');
   };
 
   return (

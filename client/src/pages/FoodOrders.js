@@ -31,8 +31,13 @@ const FoodOrders = () => {
   useEffect(() => {
     (async () => {
       try {
-        const b = await bookingAPI.getAll({ limit: 100, status: 'checked_in' });
-        setBookings(b.data.bookings);
+        let b = await bookingAPI.getAll({ limit: 100, status: 'checked_in' });
+        let list = Array.isArray(b.data.bookings) ? b.data.bookings : [];
+        if (list.length === 0) {
+          const b2 = await bookingAPI.getAll({ limit: 100, status: 'confirmed' });
+          list = Array.isArray(b2.data.bookings) ? b2.data.bookings : [];
+        }
+        setBookings(list);
         const r = await roomAPI.getAll({ limit: 100 });
         setRooms(r.data.rooms);
         const m = await menuAPI.getAll({ limit: 200 });
